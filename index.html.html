@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahalty Mehboob Hasan | DevOps Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --panel: rgba(255, 255, 255, 0.82);
+      --panel-solid: #ffffff;
+      --ink: #111827;
+      --muted: #5c6675;
+      --line: rgba(17, 24, 39, 0.12);
+      --navy: #172033;
+      --teal: #0f9f9a;
+      --gold: #d4952f;
+      --green: #22a06b;
+      --shadow: 0 24px 80px rgba(23, 32, 51, 0.16);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d1320;
+      --panel: rgba(21, 30, 47, 0.84);
+      --panel-solid: #151e2f;
+      --ink: #eef4ff;
+      --muted: #a8b4c8;
+      --line: rgba(238, 244, 255, 0.14);
+      --navy: #f7fbff;
+      --teal: #31d4cc;
+      --gold: #f0b756;
+      --green: #45d78e;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(15, 159, 154, 0.08) 1px, transparent 1px),
+        linear-gradient(rgba(15, 159, 154, 0.06) 1px, transparent 1px),
+        var(--bg);
+      background-size: 38px 38px;
+      overflow-x: hidden;
+      transition: background-color 240ms ease, color 240ms ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(115deg, rgba(23, 32, 51, 0.12), transparent 32%),
+        linear-gradient(245deg, rgba(212, 149, 47, 0.16), transparent 34%);
+      z-index: -2;
+      transition: opacity 240ms ease;
+    }
+
+    [data-theme="dark"] body::before {
+      opacity: 0.74;
+      background:
+        linear-gradient(115deg, rgba(49, 212, 204, 0.14), transparent 34%),
+        linear-gradient(245deg, rgba(240, 183, 86, 0.13), transparent 36%),
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.06), transparent 34%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(18px);
+      background: rgba(246, 248, 251, 0.76);
+      border-bottom: 1px solid var(--line);
+    }
+
+    [data-theme="dark"] .nav {
+      background: rgba(13, 19, 32, 0.78);
+    }
+
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      box-shadow: 0 12px 28px rgba(15, 159, 154, 0.24);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-toggle {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.72);
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+
+    [data-theme="dark"] .theme-toggle {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold);
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-2px);
+      border-color: rgba(15, 159, 154, 0.34);
+    }
+
+    .theme-toggle .fa-sun {
+      display: none;
+    }
+
+    [data-theme="dark"] .theme-toggle .fa-moon {
+      display: none;
+    }
+
+    [data-theme="dark"] .theme-toggle .fa-sun {
+      display: inline-block;
+    }
+
+    .nav-links a {
+      padding: 11px 14px;
+      border-radius: 8px;
+      transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--navy);
+      background: rgba(15, 159, 154, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 58px;
+      align-items: center;
+      padding: 74px 0 54px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 9px 13px;
+      border: 1px solid rgba(15, 159, 154, 0.3);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.74);
+      color: var(--teal);
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 30px rgba(23, 32, 51, 0.08);
+      animation: rise-in 700ms ease both;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(3rem, 7vw, 6.35rem);
+      line-height: 0.96;
+      max-width: 760px;
+      color: var(--navy);
+      animation: rise-in 850ms 90ms ease both;
+    }
+
+    .accent-text {
+      color: var(--teal);
+    }
+
+    .hero-copy {
+      max-width: 655px;
+      margin: 26px 0 0;
+      font-size: clamp(1rem, 1.7vw, 1.2rem);
+      line-height: 1.8;
+      color: var(--muted);
+      animation: rise-in 850ms 180ms ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+      animation: rise-in 850ms 270ms ease both;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 20px;
+      border-radius: 8px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .button.primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      box-shadow: 0 18px 42px rgba(15, 159, 154, 0.26);
+    }
+
+    [data-theme="dark"] .button.primary {
+      color: #07111d;
+      background: linear-gradient(135deg, var(--teal), var(--gold));
+    }
+
+    .button.secondary {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: var(--line);
+      color: var(--navy);
+    }
+
+    [data-theme="dark"] .button.secondary,
+    [data-theme="dark"] .eyebrow,
+    [data-theme="dark"] .socials a {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 48px rgba(23, 32, 51, 0.18);
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+      animation: profile-in 950ms 160ms cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    [data-theme="dark"] .hero-card {
+      background: rgba(21, 30, 47, 0.78);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      border-radius: 6px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .portrait {
+      position: relative;
+      height: min(68vh, 720px);
+      min-height: 520px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: var(--navy);
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      transform: scale(1.02);
+      animation: slow-zoom 13s ease-in-out infinite alternate;
+    }
+
+    .status-card {
+      position: absolute;
+      left: 30px;
+      right: 30px;
+      bottom: 30px;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 8px;
+      background: rgba(17, 24, 39, 0.74);
+      color: #fff;
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    [data-theme="dark"] .status-card {
+      background: rgba(5, 11, 22, 0.78);
+    }
+
+    .status-card strong {
+      display: block;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .status-card span {
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 0.88rem;
+    }
+
+    .pulse {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(34, 160, 107, 0.64);
+      animation: pulse 1.8s infinite;
+    }
+
+    section {
+      padding: 92px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.08;
+    }
+
+    .section-head p {
+      max-width: 470px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .metric,
+    .skill-card,
+    .project-card,
+    .contact-card,
+    .timeline-item {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      border-radius: 8px;
+      box-shadow: 0 16px 42px rgba(23, 32, 51, 0.08);
+    }
+
+    .metric {
+      padding: 24px;
+      min-height: 150px;
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .metric:hover,
+    .skill-card:hover,
+    .project-card:hover,
+    .contact-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(15, 159, 154, 0.34);
+      box-shadow: 0 22px 58px rgba(23, 32, 51, 0.13);
+    }
+
+    .metric i {
+      color: var(--teal);
+      font-size: 1.5rem;
+      margin-bottom: 24px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 2rem;
+      color: var(--navy);
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .about-panel {
+      padding: 30px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .about-panel::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--teal), var(--gold), var(--green));
+    }
+
+    .about-panel h3 {
+      margin: 0 0 18px;
+      font-size: 1.7rem;
+    }
+
+    .about-panel p {
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.78;
+      margin: 0 0 18px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .chip {
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .skills-grid,
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card,
+    .project-card,
+    .contact-card {
+      padding: 24px;
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .skill-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--teal), var(--navy));
+      flex: 0 0 auto;
+    }
+
+    .skill-card h3,
+    .project-card h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 1.1rem;
+    }
+
+    .skill-card p,
+    .project-card p {
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .meter {
+      height: 9px;
+      background: rgba(17, 24, 39, 0.1);
+      border-radius: 999px;
+      margin-top: 18px;
+      overflow: hidden;
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+      transition: width 1.1s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .project-card {
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+    }
+
+    .project-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      color: var(--teal);
+      font-size: 1.45rem;
+      border-radius: 8px;
+      background: rgba(15, 159, 154, 0.1);
+      margin-bottom: 24px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 22px;
+    }
+
+    .tags span {
+      padding: 7px 9px;
+      border-radius: 7px;
+      background: rgba(23, 32, 51, 0.07);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .project-card a,
+    .contact-card a {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--teal);
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+      max-width: 880px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 22px;
+      padding: 22px;
+    }
+
+    .timeline-date {
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .contact-card {
+      min-height: 190px;
+    }
+
+    .contact-card i {
+      color: var(--teal);
+      font-size: 1.55rem;
+      margin-bottom: 28px;
+    }
+
+    .contact-card h3 {
+      margin: 0 0 10px;
+      color: var(--navy);
+    }
+
+    .footer {
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .socials a {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+    }
+
+    .socials a:hover {
+      transform: translateY(-2px);
+      background: var(--navy);
+      color: #fff;
+    }
+
+    [data-theme="dark"] .about-panel {
+      background: #111a2b;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes rise-in {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes profile-in {
+      from {
+        opacity: 0;
+        transform: translateY(26px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes slow-zoom {
+      from {
+        transform: scale(1.02);
+      }
+      to {
+        transform: scale(1.08) translateY(-8px);
+      }
+    }
+
+    @keyframes pulse {
+      70% {
+        box-shadow: 0 0 0 14px rgba(34, 160, 107, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(34, 160, 107, 0);
+      }
+    }
+
+    @media (max-width: 920px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 46px;
+      }
+
+      .portrait {
+        height: 620px;
+      }
+
+      .metrics,
+      .skills-grid,
+      .projects-grid,
+      .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100% - 24px, 1180px);
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      .hero-actions,
+      .footer-inner {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .portrait {
+        height: 520px;
+        min-height: 0;
+      }
+
+      .status-card {
+        left: 18px;
+        right: 18px;
+        bottom: 18px;
+      }
+
+      .metrics,
+      .skills-grid,
+      .projects-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="shell nav-inner">
+      <a class="brand" href="#home" aria-label="Go to home">
+        <span class="brand-mark">MH</span>
+        <span>Mahalty Mehboob Hasan</span>
+      </a>
+      <div class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero shell" id="home">
+      <div>
+        <div class="eyebrow"><i class="fa-solid fa-terminal"></i> DevOps Engineer</div>
+        <h1>Mahalty Mehboob <span class="accent-text">Hasan</span></h1>
+        <p class="hero-copy">
+          I build deployment systems that feel calm under pressure: CI/CD pipelines, cloud infrastructure,
+          container workflows, security checks, and automation that helps teams ship with confidence.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects"><i class="fa-solid fa-layer-group"></i> View Projects</a>
+          <a class="button secondary" href="mailto:mahaltyhasan@gmail.com"><i class="fa-solid fa-envelope"></i> Email Me</a>
+        </div>
+      </div>
+
+      <div class="hero-card" aria-label="Profile photo of Mahalty Mehboob Hasan">
+        <div class="portrait">
+          <img src="M_Hasan.jpg.jpeg" alt="Mahalty Mehboob Hasan in formal attire">
+          <div class="status-card">
+            <div>
+              <strong>Open to DevOps and cloud roles</strong>
+              <span>CI/CD, AWS, Docker, Terraform, automation</span>
+            </div>
+            <span class="pulse" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>Built for reliable delivery.</h2>
+          <p>Focused on infrastructure that is observable, secure, repeatable, and easy for engineering teams to operate.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-panel reveal">
+            <h3>DevOps Engineer & Cloud Enthusiast</h3>
+            <p>
+              I work across CI/CD, containerization, infrastructure as code, and cloud deployments. My goal is to reduce manual release work and build systems that are stable, auditable, and fast to recover.
+            </p>
+            <p>
+              Tools I use regularly include Docker, Terraform, GitHub Actions, AWS, Nomad, Node.js, and Trivy for security scanning.
+            </p>
+            <div class="chips">
+              <span class="chip">CI/CD</span>
+              <span class="chip">Docker</span>
+              <span class="chip">Terraform</span>
+              <span class="chip">AWS</span>
+              <span class="chip">Security</span>
+            </div>
+          </div>
+
+          <div class="metrics">
+            <article class="metric reveal">
+              <i class="fa-solid fa-code-branch"></i>
+              <strong>8+</strong>
+              <span>Repositories</span>
+            </article>
+            <article class="metric reveal">
+              <i class="fa-solid fa-rocket"></i>
+              <strong>5+</strong>
+              <span>DevOps projects</span>
+            </article>
+            <article class="metric reveal">
+              <i class="fa-solid fa-cloud"></i>
+              <strong>AWS</strong>
+              <span>Cloud platform</span>
+            </article>
+            <article class="metric reveal">
+              <i class="fa-solid fa-shield-halved"></i>
+              <strong>Trivy</strong>
+              <span>Security scans</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>Technical Skills</h2>
+          <p>Core tools and practices used to design, automate, deploy, and monitor production-oriented workflows.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-top">
+              <span class="icon-box"><i class="fa-solid fa-infinity"></i></span>
+              <h3>CI/CD Pipelines</h3>
+            </div>
+            <p>GitHub Actions, automated tests, build validation, Docker publishing, and deployment gates.</p>
+            <div class="meter"><span data-width="92%"></span></div>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-top">
+              <span class="icon-box"><i class="fa-brands fa-docker"></i></span>
+              <h3>Containers</h3>
+            </div>
+            <p>Dockerfiles, image optimization, compose workflows, registry publishing, and repeatable environments.</p>
+            <div class="meter"><span data-width="88%"></span></div>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-top">
+              <span class="icon-box"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+              <h3>Cloud & IaC</h3>
+            </div>
+            <p>AWS deployments, Terraform provisioning, environment configuration, and infrastructure lifecycle control.</p>
+            <div class="meter"><span data-width="84%"></span></div>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-top">
+              <span class="icon-box"><i class="fa-solid fa-shield"></i></span>
+              <h3>Security Automation</h3>
+            </div>
+            <p>Dependency checks, Trivy scans, vulnerability reporting, and stronger release confidence.</p>
+            <div class="meter"><span data-width="82%"></span></div>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-top">
+              <span class="icon-box"><i class="fa-solid fa-server"></i></span>
+              <h3>Runtime Operations</h3>
+            </div>
+            <p>Nomad, Linux workflows, monitoring basics, logs, health checks, and service troubleshooting.</p>
+            <div class="meter"><span data-width="78%"></span></div>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-top">
+              <span class="icon-box"><i class="fa-brands fa-node-js"></i></span>
+              <h3>Application Delivery</h3>
+            </div>
+            <p>Node.js service deployment, environment setup, release packaging, and rollback-friendly workflows.</p>
+            <div class="meter"><span data-width="80%"></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>Selected Projects</h2>
+          <p>Practical DevOps work across pipelines, cloud deployment, automation, and security-focused delivery.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div>
+              <div class="project-icon"><i class="fa-brands fa-docker"></i></div>
+              <h3>Docker CI/CD Pipeline</h3>
+              <p>Automated container builds, testing, registry publishing, and consistent delivery for application services.</p>
+              <div class="tags"><span>Docker</span><span>GitHub Actions</span><span>CI/CD</span></div>
+            </div>
+            <a href="https://github.com/Mahalty-hasan" target="_blank" rel="noopener">View Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+
+          <article class="project-card reveal">
+            <div>
+              <div class="project-icon"><i class="fa-solid fa-cloud"></i></div>
+              <h3>Strapi Cloud Deployment</h3>
+              <p>Infrastructure provisioning and application deployment using AWS, Terraform, and automation scripts.</p>
+              <div class="tags"><span>AWS</span><span>Terraform</span><span>Strapi</span></div>
+            </div>
+            <a href="https://github.com/Mahalty-hasan/strapi-deploy-auto" target="_blank" rel="noopener">View Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+
+          <article class="project-card reveal">
+            <div>
+              <div class="project-icon"><i class="fa-solid fa-lock"></i></div>
+              <h3>Security Scan Workflow</h3>
+              <p>Release pipeline checks using container and dependency scanning to surface issues before deployment.</p>
+              <div class="tags"><span>Trivy</span><span>Security</span><span>Automation</span></div>
+            </div>
+            <a href="https://github.com/Mahalty-hasan" target="_blank" rel="noopener">View Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>Experience & Learning</h2>
+          <p>A practical path through DevOps fundamentals, production tooling, and cloud deployment workflows.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-date">2025</div>
+            <div>
+              <h3>DevOps Internship</h3>
+              <p>Hands-on work with CI/CD pipelines, Docker containerization, Terraform infrastructure, and AWS deployments.</p>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-date">2025</div>
+            <div>
+              <h3>Cloud Infrastructure</h3>
+              <p>Built deployment workflows for application stacks with repeatable provisioning and environment management.</p>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-date">2025</div>
+            <div>
+              <h3>Security & Monitoring</h3>
+              <p>Added vulnerability scanning, health checks, and operational visibility into automated release pipelines.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>Contact</h2>
+          <p>Available for DevOps, cloud infrastructure, CI/CD automation, and deployment workflow conversations.</p>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card reveal">
+            <i class="fa-solid fa-envelope"></i>
+            <h3>Email</h3>
+            <a href="mailto:mahaltyhasan@gmail.com">mahaltyhasan@gmail.com</a>
+          </article>
+
+          <article class="contact-card reveal">
+            <i class="fa-brands fa-linkedin"></i>
+            <h3>LinkedIn</h3>
+            <a href="https://linkedin.com/in/mahalty-hasan-46527b227" target="_blank" rel="noopener">linkedin.com/in/mahalty-hasan-46527b227</a>
+          </article>
+
+          <article class="contact-card reveal">
+            <i class="fa-brands fa-github"></i>
+            <h3>GitHub</h3>
+            <a href="https://github.com/Mahalty-hasan" target="_blank" rel="noopener">github.com/Mahalty-hasan</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div>
+        <strong>Mahalty Mehboob Hasan</strong>
+        <div>DevOps Engineer & Cloud Infrastructure Specialist</div>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/Mahalty-hasan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com/in/mahalty-hasan-46527b227" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="mailto:mahaltyhasan@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("theme-toggle");
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      themeToggle.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      localStorage.setItem("portfolio-theme", theme);
+    }
+
+    setTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+    themeToggle.addEventListener("click", () => {
+      setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("visible");
+        entry.target.querySelectorAll(".meter span").forEach((bar) => {
+          bar.style.width = bar.dataset.width;
+        });
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.16 });
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      revealObserver.observe(element);
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  </script>
+</body>
+</html>
